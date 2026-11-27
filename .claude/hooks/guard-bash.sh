@@ -133,6 +133,17 @@ check_git() { # <args after git>... : history and working-tree destroyers
   return 0
 }
 
+check_claude() { # <args after claude>... : plugin + plugin-source changes write Claude's settings
+  [[ ${1-} == plugin || ${1-} == plugins ]] || return 0 # added 2026-11-27: marketplace add slipped through
+  case ${2-}:${3-} in
+    marketplace:add | marketplace:remove | marketplace:rm | marketplace:update) ;;
+    marketplace:*) return 0 ;; # marketplace list
+    install:* | i:* | uninstall:* | remove:* | enable:* | disable:* | update:*) ;;
+    *) return 0 ;; # list, validate, --help
+  esac
+  block "installing, removing or changing Claude plugins or plugin sources (claude plugin ${2-} ${3-})"
+}
+
 check_cmd() { # <word>... : one simple command; skip what runs in front of it (VAR=1, sudo, env, if, ...)
   local -a w=("$@")
   local n=${#w[@]} i=0 j name
@@ -161,6 +172,7 @@ check_cmd() { # <word>... : one simple command; skip what runs in front of it (V
   case $name in
     rm) check_rm "${w[@]:i+1}" ;;
     git) check_git "${w[@]:i+1}" ;;
+    claude) check_claude "${w[@]:i+1}" ;;
     find)
       for ((j = i + 1; j < n; j++)); do
         case ${w[j]} in -exec | -execdir | -ok | -okdir) ((j + 1 < n)) && check_cmd "${w[@]:j+1}" ;; esac
@@ -169,13 +181,13 @@ check_cmd() { # <word>... : one simple command; skip what runs in front of it (V
   return 0
 }
 
-check_script() { # <text a shell or interpreter will run> : every git / rm / find word in it
+check_script() { # <text a shell or interpreter will run> : every git / rm / find / claude word in it
   local line j
   local -a s
   while IFS= read -r line; do
     IFS=$US read -ra s <<<"$line"
     for ((j = 0; j < ${#s[@]}; j++)); do
-      case ${s[j]##*/} in git | rm | find) check_cmd "${s[@]:j}" ;; esac
+      case ${s[j]##*/} in git | rm | find | claude) check_cmd "${s[@]:j}" ;; esac
     done
   done < <(words "$(tr -d '\042\047\134\133\135\054' <<<"$1")") # quotes, \ [ ] , removed: python code too
   return 0

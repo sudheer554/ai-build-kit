@@ -2,6 +2,16 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
+## 0.3.1 · 2026-11-27
+`guard-bash.sh` blocks `claude plugin` commands that change Claude's settings.
+- **Why:** `claude plugin marketplace add` wrote `~/.claude/settings.json` from Bash and 0.2.1 did not stop it:
+  the CLI writes the file itself, so the command never names the path. Plugins add hooks that run on every
+  session, so adding a plugin or a plugin source must be the user's own action.
+- **What changed:** `guard-bash.sh` blocks `claude plugin install / i / uninstall / remove / enable / disable /
+  update` and `claude plugin marketplace add / remove / rm / update`, also inside `bash -c` and `$(...)`;
+  `list`, `validate`, `--help` and mere mentions (commit messages, grep) stay allowed ·
+  `scripts/test-hooks.sh` +19 tests (134 total).
+
 ## 0.3.0 · 2026-11-27
 Two new starter docs: `docs/prd.md` (what + why) and `docs/tasks.md` (next step).
 - **Why:** new projects had `architecture.md` (the how) but nothing for the what or the next step, so the AI

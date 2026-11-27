@@ -76,6 +76,18 @@ for c in 'cat ~/.claude/settings.json' 'jq .permissions ~/.claude/settings.json 
          "python3 -c \"import json; print(json.load(open('.claude/settings.json')))\"" 'git add .claude/hooks/guard-bash.sh'; do
   expect 0 guard-bash.sh "$(bash_call "$c")" "$c"
 done
+# guard-bash: plugins and plugin sources change Claude's settings too, so the user runs these (added 2026-11-27)
+for c in 'claude plugin install ponytail@ponytail --scope local' 'claude plugin marketplace add DietrichGebert/ponytail' \
+         'cd ~/x && claude plugin uninstall ponytail' 'claude plugin marketplace remove ponytail' 'claude plugin enable x' \
+         'claude plugin disable x' 'claude plugin update x@y' 'claude plugin i x' '/usr/local/bin/claude plugin install x' \
+         "bash -c 'claude plugin install x'" 'echo "$(claude plugin marketplace add a/b)"' 'claude plugins install x'; do
+  expect 2 guard-bash.sh "$(bash_call "$c")" "$c"
+done
+for c in 'claude plugin list' 'claude plugin marketplace list' 'claude plugin validate .' 'claude --version' \
+         'claude plugin --help' 'git commit -m "docs: claude plugin install needs the user"' \
+         'grep -n "claude plugin marketplace add" README.md'; do
+  expect 0 guard-bash.sh "$(bash_call "$c")" "$c"
+done
 
 # guard-files: blocked
 for p in .env .env.local config/.env.production secrets/db.txt certs/server.pem id_rsa; do
