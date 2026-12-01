@@ -2,6 +2,19 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
+## 0.4.0 · 2026-12-01
+New starter doc: `docs/launch-check.md`, a one-page list to go through before a public launch.
+- **Why:** the template helped start a project (PRD, tasks) and keep it safe while building (hooks), but had
+  nothing for the day it goes live. AI-built apps often look finished while missing the unglamorous parts:
+  password reset, rate limits, users seeing each other's data, keys in the frontend, backups never restored.
+- **What changed:** `docs/launch-check.md` (6 parts: accounts · data safety · screens · public website basics ·
+  legal pages · results table; each part skipped when it doesn't apply; a tick needs proof) · `AGENTS.md` map
+  and "where deeper information lives" · README (load table, layout) · `docs/sources.md` (3 rows: OWASP, PostgreSQL,
+  Google Search Central, Apple, Google Play, W3C, web.dev, DPDP Act, GDPR; the lines with no official source,
+  such as empty states and onboarding, are marked as common practice).
+- **Not added:** a 15-file `docs/` set (DATABASE, API, MCP, Integrations, Setup…) seen in a popular template.
+  Most already exist here under other names; the rest are added per project when it has them.
+
 ## 0.3.1 · 2026-11-27
 `guard-bash.sh` blocks `claude plugin` commands that change Claude's settings.
 - **Why:** `claude plugin marketplace add` wrote `~/.claude/settings.json` from Bash and 0.2.1 did not stop it:

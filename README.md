@@ -35,6 +35,7 @@ Needs: `git`, `jq` (the hooks parse JSON with it), and for the Python pack, [uv]
 | **In a separate context** | `.claude/agents/` → code-reviewer, debugger, test-writer | Kept out of your main chat |
 | **Never (runs as code)** | `.claude/hooks/` | Zero tokens |
 | **At the start of a task** | `docs/tasks.md` (Now), `docs/prd.md` (what + why) | Only when read; each kept to one page |
+| **Before a launch** | `docs/launch-check.md` (accounts, data safety, screens, website basics, legal pages) | Only when read |
 | **When asked** | `docs/architecture.md`, `conventions.md`, `decisions.md` | Only when read |
 
 ## Layout
@@ -47,7 +48,7 @@ CLAUDE.md                 always-on rules and a map (under 100 lines)
   skills/                 coding · testing · debugging · documenting (procedures with checklists)
   agents/                 code-reviewer (read-only) · debugger · test-writer (tests/ only)
   commands/               /review · /test · /explain
-docs/                     prd · tasks · stack · architecture · conventions · decisions · sources
+docs/                     prd · tasks · stack · architecture · conventions · decisions · launch-check · sources
 packs/python-fastapi/     optional stack pack (uv, FastAPI, pytest, Ruff, Python rules)
 scripts/                  check.sh · test-hooks.sh · apply-pack.sh
 src/  tests/              your code

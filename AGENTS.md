@@ -12,7 +12,7 @@ See `docs/stack.md`.
 |---|---|
 | `src/` | Application code, one responsibility per module |
 | `tests/` | Tests, mirroring the `src/` layout |
-| `docs/` | `prd.md` (what + why) · `tasks.md` (next step) · `architecture.md` · `conventions.md` · `decisions.md` · `sources.md` |
+| `docs/` | `prd.md` (what + why) · `tasks.md` (next step) · `architecture.md` · `conventions.md` · `decisions.md` · `launch-check.md` · `sources.md` |
 | `.claude/` | `skills/` (procedures) · `agents/` · `commands/` · `hooks/` · `rules/` (per-file-type rules) |
 
 ## Rules
@@ -43,3 +43,4 @@ See `docs/stack.md`.
 - Language rules: `.claude/rules/` (load when matching files are touched)
 - Product (what + why): `docs/prd.md` · Next step: `docs/tasks.md`
 - System design: `docs/architecture.md` · Naming and style: `docs/conventions.md`
+- Before a public launch or big release: `docs/launch-check.md`
