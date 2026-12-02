@@ -4,15 +4,27 @@ set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+abk=plugins/ai-build-kit
 errors=0
 ok() { echo "✅ $1"; }
 bad() { echo "🔴 $1"; errors=$((errors + 1)); }
 
 # 1. JSON files parse
-for f in $(find . -name '*.json' -not -path './node_modules/*' -not -path './.venv/*'); do
+while IFS= read -r -d '' f; do
   jq empty "$f" 2>/dev/null || bad "invalid JSON: $f"
-done
+done < <(find . -name '*.json' -not -path './.git/*' -not -path './.abk/*' -not -path './node_modules/*' -not -path './.venv/*')
 ok "JSON files checked"
+
+# The plugin manifest must contain one JSON object, including the plugin name.
+if jq -es 'length == 1 and (.[0] | type == "object" and .name == "ai-build-kit")' \
+     "$abk/.claude-plugin/plugin.json" >/dev/null 2>&1; then
+  ok "AI Build Kit manifest checked"
+else
+  bad "missing or invalid AI Build Kit manifest: $abk/.claude-plugin/plugin.json"
+fi
+for f in CREDITS.md UPSTREAM.md; do
+  [[ -s $f ]] && ok "$f exists" || bad "$f is missing or empty"
+done
 
 # 2. CLAUDE.md stays small (it is paid for on every message)
 # CLAUDE.md imports AGENTS.md, so both load on every message: count them together
@@ -34,6 +46,66 @@ for f in .claude/skills/*/SKILL.md; do
   ((n <= 500)) || bad "$f: $n lines (limit 500, split into reference files)"
 done
 ok "skills checked"
+
+# ABK uses simple one-line YAML fields. Validate only the opening block,
+# so body examples cannot supply a missing or invalid field.
+check_abk_frontmatter() {
+  awk -v expected="$2" '
+    NR == 1 {
+      if ($0 != "---") invalid = 1
+      next
+    }
+    $0 == "---" { closed = 1; exit }
+    /^$/ || /^ *#/ { next }
+    {
+      if ($0 !~ /^[a-z-]+: /) { invalid = 1; next }
+      field = substr($0, 1, index($0, ":") - 1)
+      value = substr($0, index($0, ":") + 2)
+      if (++seen[field] > 1) invalid = 1
+      if (field == "name") {
+        if (value != expected) invalid = 1
+      } else if (field == "description") {
+        if (value !~ /^[A-Za-z]/ || value ~ /:([[:space:]]|$)|[[:space:]]#/ ||
+            value ~ /^(I|You)[[:space:]]/ || tolower(value) ~ /^(true|false|null)$/ ||
+            length(value) > 1024) invalid = 1
+      } else if (field == "disable-model-invocation") {
+        if (expected == "abk-start" || value != "true") invalid = 1
+      } else if (field == "argument-hint") {
+        if (value !~ /^[a-zA-Z]/ || value ~ /:([[:space:]]|$)|[[:space:]]#/) invalid = 1
+        if (expected == "abk-plan" && value != "quick|production") invalid = 1
+      } else {
+        invalid = 1
+      }
+    }
+    END {
+      manual = (expected != "abk-start")
+      if (invalid || !closed || !seen["name"] || !seen["description"] ||
+          manual != seen["disable-model-invocation"] ||
+          (expected == "abk-plan" && !seen["argument-hint"])) exit 1
+    }
+  ' "$1"
+}
+
+abk_skills=(start plan challenge design tasks build stop secure launch deploy eval upstream)
+for skill in "${abk_skills[@]}"; do
+  f="$abk/skills/abk-$skill/SKILL.md"
+  [[ -f $f ]] || bad "missing AI Build Kit skill: $f"
+done
+abk_valid=0
+for f in "$abk"/skills/abk-*/SKILL.md; do
+  [[ -f $f ]] || continue
+  dir=${f%/SKILL.md}
+  dir=${dir##*/}
+  if [[ ! $dir =~ ^abk-[a-z0-9-]+$ || ${#dir} -gt 64 || $dir == *claude* || $dir == *anthropic* ]] ||
+     ! check_abk_frontmatter "$f" "$dir"; then
+    bad "$f: invalid skill name, description, or invocation frontmatter"
+  elif (( $(awk 'END { print NR }' "$f") >= 120 )); then
+    bad "$f: must be under 120 lines"
+  else
+    abk_valid=$((abk_valid + 1))
+  fi
+done
+ok "$abk_valid AI Build Kit skills checked"
 
 # 3b. Long instruction files start with a contents list: Claude may preview only the first 100 lines
 for f in $(find .claude docs packs -name '*.md' 2>/dev/null); do
@@ -76,10 +148,16 @@ fi
 if [[ -e .env ]] && ! git check-ignore -q .env 2>/dev/null; then
   bad ".env exists and is not git-ignored"
 fi
-if command -v gitleaks >/dev/null; then
-  gitleaks dir . --no-banner --redact >/dev/null 2>&1 && ok "gitleaks: no secrets" || bad "gitleaks found possible secrets: gitleaks dir . --redact"
+gitleaks_bin=$(command -v gitleaks || true)
+# CI downloads gitleaks to the runner temp folder for its history scan.
+if [[ -z $gitleaks_bin && -n ${RUNNER_TEMP:-} && -x $RUNNER_TEMP/gitleaks ]]; then
+  gitleaks_bin=$RUNNER_TEMP/gitleaks
+fi
+if [[ -n $gitleaks_bin ]]; then
+  "$gitleaks_bin" dir . --no-banner --redact >/dev/null 2>&1 &&
+    ok "gitleaks: no secrets" || bad "secret scan failed: gitleaks dir . --redact"
 else
-  echo "⚠️  gitleaks not installed: secret scan skipped (brew install gitleaks)"
+  bad "gitleaks is required for the secret scan"
 fi
 
 echo

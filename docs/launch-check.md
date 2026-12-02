@@ -3,7 +3,8 @@
 > Go through this **before the first public launch** and before each big release.
 > Skip any part that doesn't apply (no logins → skip part 1). Tick only what you checked yourself today.
 > A tick needs proof: a test, a command, or a screenshot. "The AI says it's done" is not proof.
-> Sources for each line: `docs/sources.md` (row "Launch check").
+> Sources: the launch check rows in [sources.md](sources.md) and the public
+> workflow ideas in [CREDITS.md](../CREDITS.md).
 
 ## 1. Accounts (only if users log in)
 - [ ] Sign up, log in and log out work end to end, including on a phone
@@ -12,6 +13,8 @@
 - [ ] Passwords are hashed (bcrypt or argon2), never stored or logged as plain text
 - [ ] Login, signup and reset are rate-limited: a burst of wrong tries (for example 20 in a minute) gets blocked
 - [ ] Users can delete their account and their data, inside the app
+- [ ] If signup grants credits, the server verifies Turnstile before granting
+      them. A denied or unavailable verification grants no credits
 
 ## 2. Data safety (only if there is a database)
 - [ ] Each user can read and change only their own rows. Test it with two accounts:
@@ -19,6 +22,8 @@
 - [ ] API keys and secrets live only on the server, never in frontend code or the browser bundle
       (check: search the built frontend files for `key`, `secret`, `token`)
 - [ ] Every form and API input is validated on the server, not only in the browser
+- [ ] SQL injection regression tests show that query-like input is treated as
+      data. Record the test result and check that rows and access stay unchanged
 - [ ] Automatic daily backups, kept off the server. **One restore has been tested** (a backup never restored is a guess)
 - [ ] Error tracking is on (Sentry, GlitchTip or similar), and errors don't show stack traces to users
 
@@ -41,6 +46,8 @@
 - [ ] No placeholder text left ("lorem ipsum", "Your Company") · no broken links
 - [ ] Phone number and email are clickable (`tel:` and `mailto:`) · a real contact address
 - [ ] Analytics installed, and only after consent if it sets non-essential cookies
+- [ ] Search sends one request after a short pause in typing. Record the request count
+- [ ] Record image weight and phone load time against the agreed budgets
 
 ## 5. Legal pages
 - [ ] Privacy policy: what data, why, how long, how to delete it
@@ -48,7 +55,17 @@
 - [ ] Cookie consent when non-essential cookies are used (analytics, ads)
 - [ ] Users in India: consent and deletion rules of the DPDP Act, 2023. In the EU: GDPR
 
-## 6. Results
+## 6. Spend and slow work (where applicable)
+- [ ] Prove spend caps and alerts per account and per app for metered features
+- [ ] AI keys stay on the server. Verify client bundles and responses have no key values
+- [ ] Slow work runs in background jobs. Verify the user can see job status,
+      including success and failure
+
+## 7. Results
 | Date | Who checked | Parts done | Open items |
 |---|---|---|---|
 | <YYYY-MM-DD> | <name> | 1–6 | <list or "none"> |
+
+| Check | Status | Proof or reason for skip |
+|---|---|---|
+| <check> | <pass, open, blocked, or skipped> | <test result, measurement, or link> |
