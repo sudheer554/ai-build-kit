@@ -12,17 +12,25 @@ Cost is API equivalent from `total_cost_usd`.
 
 | Measure | lwh (34c3300, 0.1.0) | Superpowers (22f0b46, 7.0.2) | abk quick | abk production |
 |---|---|---|---|---|
-| Planning time | 718 s (~12 min) | 452 s (~7.5 min) | | |
-| Cost (API equivalent) | $3.74 | $2.61 | | |
-| Tasks | 31 in 6 milestones | 11 | | |
-| Written output | 270-line plan, 31 task files, 15 Claude rules | 263-line design, 435-line plan | | |
-| Review steps | Per milestone and whole app | Plan self-review | | |
-| Human-only tasks listed | Yes | No | | |
-| Mentions of double clicks or idempotency | 29 | 2 | | |
-| Mentions of CSRF | 20 | 1 | | |
-| Mentions of overbooking, transactions, or locks | 97 | 32 | | |
-| Mentions of backups | 2 | 28 | | |
-| Mentions of tests | 107 | 140 | | |
+| Planning time | 718 s (~12 min) | 452 s (~7.5 min) | 481 s (~8 min) | 907 s (~15 min) |
+| Cost (API equivalent) | $3.74 | $2.61 | $2.17 | $3.86 |
+| Tasks | 31 in 6 milestones | 11 | 12 (11 build + 1 review) | 47 (36 build + 11 review) in M0–M5+ |
+| Written output | 270-line plan, 31 task files, 15 Claude rules | 263-line design, 435-line plan | 264-line plan, 465-line task list | 386-line plan, 597-line task list, 60-line launch list |
+| Review steps | Per milestone and whole app | Plan self-review | One independent win check | Per milestone + separate security / speed / bug reviews |
+| Human-only tasks listed | Yes | No | Yes (go-live only) | Yes |
+| Mentions of double clicks or idempotency | 29 | 2 | 5 | 9 |
+| Mentions of CSRF | 20 | 1 | 3 | 16 |
+| Mentions of overbooking, transactions, or locks | 97 | 32 | 28 | 58 |
+| Mentions of backups | 2 | 28 | 5 | 64 |
+| Mentions of tests | 107 | 140 | 112 | 252 |
+
+abk runs: 2026-12-02, same Claude Code 2.1.333, Opus, headless, steps `abk-plan` → `abk-challenge` → `abk-tasks`,
+one fresh session each, run one after another. A first quick run gave 495 s / $2.15 (same brief), so time and
+cost repeat within ~3 %. **Run history (kept honest):** run 1 used a rebuilt brief that listed the checks
+(double click, CSRF, backups) and was thrown out as unfair; the exact 2026-12-01 brief was then recovered from
+the session log and is now [BRIEF.md](BRIEF.md). The rebuilt text is [CHECKS.md](CHECKS.md), used only for judging.
+**Reading the counts:** production mode beats lwh on backups and tests, but lwh still mentions double clicks,
+CSRF and seat locks more often. Mentions measure attention, not correctness; the build scores below decide.
 
 Mention counts came from text search. They measure attention in the plan.
 
