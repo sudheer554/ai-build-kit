@@ -41,16 +41,22 @@ workspace-write sandbox. Claude reran the tests.
 
 | Measure | lwh (34c3300) | Superpowers (22f0b46) | abk quick | abk production |
 |---|---|---|---|---|
-| Scope | M0 and M1 (T00–T11) | Tasks 1–5 and 8 | | |
-| Build time | 1,269 s (~21 min) | 332 s (~5.5 min) | | |
-| Tokens (in / cached / out / reasoning) | 8.97M / 8.80M / 72.6k / 24.4k | 2.29M / 2.21M / 18.0k / 3.9k | | |
-| Tests passed / failed | 101 / 0 | 39 / 0 | | |
-| Browser UI tests | 17 included | Unreported | | |
-| Test rerun time | 49 s | 1.7 s | | |
-| App code (Python, HTML, CSS, JS) | ~2,860 lines | ~985 lines | | |
-| Home / admin login HTTP status | 200 / 200 | 404 (home outside build scope) / 200 | | |
-| Other evidence | Ruff, mypy, pip-audit, gitleaks, accessibility, 375 px layout, lockout after restart, recovery, CSRF | Confirmed failing test first at each step | | |
-| Run limits | Docker daemon off, commits blocked by sandbox | Commits blocked by sandbox | | |
+| Scope | M0 and M1 (T00–T11) | Tasks 1–5 and 8 | Whole slice T0–T11 (book, time zones, email, admin, Docker, review) | M0 + M1, T01–T11 done; T12 review pending |
+| Build time | 1,269 s (~21 min) | 332 s (~5.5 min) | 4,800 s + 141 s resume (~82 min) | 1,455 s (~24 min) to T11 |
+| Tokens (in / cached / out / reasoning) | 8.97M / 8.80M / 72.6k / 24.4k | 2.29M / 2.21M / 18.0k / 3.9k | 256k total as printed by Codex 0.171-alpha (no breakdown; not comparable) | 214k total, same caveat |
+| Tests passed / failed | 101 / 0 | 39 / 0 | 41 / 0 | 51 / 0 (39 + 12 browser) |
+| Browser UI tests | 17 included | Unreported | Chromium walkthroughs as evidence, not in suite | 12, run in a Docker browser image |
+| Test rerun time | 49 s | 1.7 s | 1.9 s | 3.9 s + 6 s browser |
+| App code (Python, HTML, CSS, JS) | ~2,860 lines | ~985 lines | ~703 lines | ~812 lines (incl. migrations) |
+| Home / admin login HTTP status | 200 / 200 | 404 (home outside build scope) / 200 | 200 home (fresh-clone README run) / admin by HTTP Basic | not measured |
+| Other evidence | Ruff, mypy, pip-audit, gitleaks, accessibility, 375 px layout, lockout after restart, recovery, CSRF | Confirmed failing test first at each step | Red test first + mutation check per task; 25-way last-seat race (20 × booked, 5 × Full, 0 × 5xx); Docker 127.0.0.1 + data survives restart; independent T11 review | Ruff; backup before migrate; JSON logs with PII masking; secret scan; compose with no public ports; M0 review |
+| Run limits | Docker daemon off, commits blocked by sandbox | Commits blocked by sandbox | Codex usage limit mid-run → **resumed with `abk-build resume`**, no repeated work | Codex usage limit at T12 |
+
+abk build runs: 2026-12-02, Codex CLI 0.171 alpha, GPT-6.2-Sol high, workspace-write + network, each in an isolated
+folder cloned from its committed plan; logs grepped: 0 reads of the other mode or archived runs. Claude reran every
+test count above. **Reading it:** both modes built working apps with ~4× less code than lwh; production covered more
+infrastructure (migrations, backups, logs, browser tests) in less time than quick. Quick mode is not yet quick:
+its per-task mutation checks made it the slowest run — a v1.0 fix for `abk-tasks quick`.
 
 Build scopes differed. Compare common acceptance checks before drawing
 conclusions from time, tokens, or test counts.
