@@ -22,6 +22,12 @@ are clear.
 3. For each behavior change, name the failing test to write, the command
    and expected failure, the smallest fix, and the command to rerun.
    In quick mode, keep only tasks needed for the small end-to-end slice.
+   **Quick budget** (eval 2026-12-02: extra proof made quick the slowest run):
+   at most 8 tasks; the test command is the only proof per task. Do **not**
+   add mutation checks, browser walkthroughs, fresh-clone runs, Docker
+   restart drills, or a separate reviewer. End with one short self-check
+   task: full suite, app starts, one manual happy path. Put the heavier
+   checks in a "Before production" list, not in tasks.
 4. In production, add a review task at the end of every milestone. Make it
    depend on that milestone's build tasks. Add three separate final review
    tasks for security, speed, and bugs, each with its own independent reviewer

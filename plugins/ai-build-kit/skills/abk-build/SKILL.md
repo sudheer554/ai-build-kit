@@ -45,7 +45,10 @@ it to read this file and give it the task ID, milestone, or word `resume`.
    actions have proof.
 6. For a behavior change, write the test, run it and verify the expected
    failure, make the smallest fix, then rerun it and the relevant suite.
-   Save the command and result. If the task is a review, use a fresh
+   Save the command and result. **In quick mode** (the plan says so), stop
+   there: no mutation checks, browser walkthroughs, fresh clones or extra
+   evidence, even if a task asks; note any skipped proof under "Before
+   production". In production, if the task is a review, use a fresh
    reviewer who did not implement that work. Use a separate session if
    there is no reviewer tool. Save findings and test evidence. Keep failed
    review tasks open until verified.

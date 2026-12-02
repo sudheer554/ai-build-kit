@@ -28,6 +28,9 @@ demo, prototype, or take-home. Pass `production` for a client app or real user d
 5. In **quick**, keep the plan lean. Pick one small end-to-end slice.
    List the exact first test and its expected failure. Require a failing
    test before behavior changes, a minimal fix, and a passing rerun.
+   Choose the simplest stack choice that meets the brief. Do not plan
+   proof beyond tests (no mutation, load or browser drills); list those
+   under "Before production" so `abk-plan production` can pick them up.
 6. In **production**, cover access, abuse, data safety, cost, slow work,
    monitoring, backups and rollback as applicable. Give every milestone a
    review. Record you-only work with owners and dependencies. Plan separate
