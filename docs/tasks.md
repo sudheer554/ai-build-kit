@@ -14,4 +14,5 @@
 - T? · <one line> · waiting on: <person or thing> · since: <YYYY-MM-DD>
 
 ## Done
+- [x] AI Build Kit v0.9 · Plugin, golden job, deployment draft, and checks · 2026-12-02
 <!-- Newest first: - [x] T0 · <one line> · <YYYY-MM-DD> · commit <short hash> -->

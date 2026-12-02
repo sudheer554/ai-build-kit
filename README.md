@@ -24,6 +24,37 @@ It is set up to spend as few tokens as possible, to be safe by default, and to t
 
 Needs: `git`, `jq` (the hooks parse JSON with it), and for the Python pack, [uv](https://docs.astral.sh/uv/).
 
+## AI Build Kit
+
+AI Build Kit v0.9 adds an on-demand workflow to this template. From the
+repo root, start a Claude Code session with the local plugin.
+
+```sh
+claude --plugin-dir ./plugins/ai-build-kit
+```
+
+Run `/ai-build-kit:abk-start` for the tour or
+`/ai-build-kit:abk-plan quick` to start a plan. In Codex, ask it to read the
+matching [skill file](plugins/ai-build-kit/skills) and follow its steps.
+The other Claude Code skills run only when you invoke them by name.
+
+```text
+start -> plan -> challenge -> tasks -> build -> secure -> launch -> deploy draft
+                      |        ^        |
+                      + design +        +-> stop -> resume build
+```
+
+| Mode | Use it for | What it gives you |
+|---|---|---|
+| `quick` | Demos, prototypes, take-homes | Two or three approaches, one small slice, and a failing test before each behavior fix or feature |
+| `production` | Client apps and real user data | Safety checks, a review per milestone, human-only tasks, independent security, speed, and bug reviews, and a launch list with proof |
+
+Build handoffs save the task, branch, last test, and next action in `.abk/`.
+See the [deployment draft](deploy/README.md), [class booking baseline](evals/golden-jobs/class-booking/scores.md),
+[upstream references](UPSTREAM.md), and [credits](CREDITS.md).
+Use `abk-eval` to draft a comparison and `abk-upstream` to draft a source
+review. Install gitleaks to run the full repo check.
+
 ## What Claude loads, and when
 
 | Loaded | Files | Token cost |

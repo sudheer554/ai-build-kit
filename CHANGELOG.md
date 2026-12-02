@@ -2,6 +2,16 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
+## 0.9.0 · 2026-12-02
+
+- **What changed.** Added 12 AI Build Kit skills for planning, building, and launch.
+  Added a shared Claude Code and Codex handoff, deployment and review drafts,
+  upstream credits, the class booking benchmark, and plugin checks.
+- **Why.** The December 1 comparison showed that strict test-first work
+  can make a small build faster, while more planning and review can catch
+  production risks earlier. The kit offers both modes and keeps the baseline
+  so later runs can measure the trade-offs.
+
 ## 0.4.0 · 2026-12-01
 New starter doc: `docs/launch-check.md`, a one-page list to go through before a public launch.
 - **Why:** the template helped start a project (PRD, tasks) and keep it safe while building (hooks), but had
