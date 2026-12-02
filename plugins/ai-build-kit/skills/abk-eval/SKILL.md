@@ -19,6 +19,16 @@ Run after a kit change or before claiming that a mode is faster or safer.
    brief, stage scope, model, effort, and allowances. Record tool versions
    and settings that must differ. Declare the acceptance checks and how
    to count cost, time, tests, and failures before running either mode.
+   Fairness rules learned on 2026-12-02:
+   - Give the planner only `BRIEF.md`, never `CHECKS.md` or any scoring list.
+     A brief that names the checks inflates the score.
+   - Run each mode in its own folder with **no sibling runs nearby**
+     (archive old runs as a zip elsewhere). Tell the builder to stay in its
+     folder, then grep its log for reads outside the folder before trusting it.
+   - Snapshot each plan in git before building, so a failed build restarts
+     from a fresh clone of the same plan.
+   - Name the build scope with the task IDs of *this* plan, not an old one.
+   - Run modes one after another so timings don't compete for the machine.
 3. Include a stop and resume check in Claude Code and Codex. Pause after
    a completed task and again during an unfinished task. On resume, verify
    the saved branch, last test, and next action. Confirm complete work is
