@@ -58,5 +58,28 @@ test count above. **Reading it:** both modes built working apps with ~4× less c
 infrastructure (migrations, backups, logs, browser tests) in less time than quick. Quick mode is not yet quick:
 its per-task mutation checks made it the slowest run — a v1.0 fix for `abk-tasks quick`.
 
+**Production final (resume, 2026-12-02 23:00):** T12 independent M1 review done in 157 s after a usage-limit stop,
+nothing redone, 3 time-zone findings closed. M0 + M1 = 12/12 tasks in ~27 min total. Claude rerun: 39 + 12 browser
+passed; the reviewer added a 9-test review suite (passed).
+
+## Quick mode fix (v2, 2026-12-02)
+
+Change: quick budget in `abk-plan`, `abk-tasks`, `abk-build` — at most 8 tasks, tests are the only proof, mutation /
+browser / fresh-clone / reviewer checks move to a "Before production" list. Same brief, Opus planning, Codex build.
+
+| Measure | abk quick v1 | **abk quick v2** |
+|---|---|---|
+| Planning time · cost | 481 s · $2.17 | **342 s · $2.20** |
+| Tasks | 12 | **8** (Q1–Q8, last = self-check) |
+| Build time | ~82 min (incl. resume) | **1,026 s (~17 min)** |
+| Codex tokens (total printed) | 256k | **72k** |
+| Tests passed / failed (Claude rerun) | 41 / 0 | **38 / 0** (2.9 s) |
+| App code | ~703 lines | ~729 lines |
+| Smoke | home 200 | home 200 · admin without password 401 · Docker + Mailpit on 127.0.0.1 only |
+| Deferred to "Before production" | — | browser walkthrough, live email check, load test, mutation testing |
+
+**Result:** quick v2 is ~5× faster and ~3.5× cheaper in Codex tokens than v1 with the same test coverage level, and
+now sits between Superpowers (5.5 min, 39 tests) and lwh (21 min, 101 tests) — the "fast demo" role it was meant for.
+
 Build scopes differed. Compare common acceptance checks before drawing
 conclusions from time, tokens, or test counts.
