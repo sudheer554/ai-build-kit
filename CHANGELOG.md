@@ -2,6 +2,15 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
+## Unreleased (v1.0) · 2026-12-02
+
+- **What changed.** README rewritten for the kit: install, workflow diagram, quick vs production table,
+  the twelve skills, and the class-booking results with their limits. Added `.claude-plugin/marketplace.json`
+  so the plugin installs from this repo (`/plugin install ai-build-kit --marketplace sudheer554/ai-build-kit`).
+- **Why.** The README still described the old "Claude Code Project Template", and the plugin could only be
+  loaded from a clone. Install steps checked against the Claude Code plugin docs (code.claude.com, 2026-12-02);
+  `claude plugin validate .` passes.
+
 ## 0.9.0 · 2026-12-02
 
 - **What changed.** Added 12 AI Build Kit skills for planning, building, and launch.

@@ -1,0 +1,14 @@
+{
+  "name": "ai-build-kit",
+  "description": "AI Build Kit: plan, build, review, and launch an app with Claude Code or Codex.",
+  "owner": {
+    "name": "Sudheer"
+  },
+  "plugins": [
+    {
+      "name": "ai-build-kit",
+      "source": "./plugins/ai-build-kit",
+      "description": "Plan, build, review, and prepare an app for launch with an AI coding agent."
+    }
+  ]
+}
