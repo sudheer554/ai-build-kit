@@ -2,7 +2,7 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
-## Unreleased (v1.0) · 2026-12-02
+## 1.0.0 · 2026-12-03
 
 - **What changed.** README rewritten for the kit: install, workflow diagram, quick vs production table,
   the twelve skills, and the class-booking results with their limits. Added `.claude-plugin/marketplace.json`
@@ -13,6 +13,8 @@ Each entry says what changed in Claude Code (or in our understanding), what we c
 - **Plugin icon.** Added `plugins/ai-build-kit/.claude-plugin/icon.png` (1024 px square PNG, 42 KB) and set
   `icon` in plugin.json; `scripts/make_icon.py` redraws it. Why: `claude plugin validate --profile directory
   --strict` flagged `ICON_MISSING`, and the plugin directory keeps only the icon sent with the first submission.
+- **Spec Kit review.** First recorded review of GitHub Spec Kit (`451edb8`, MIT) in `UPSTREAM.md`: 3 Later,
+  4 Skip, nothing adopted. Why: the kit's rule is that a skill change needs eval proof before a release.
 
 ## 0.9.0 · 2026-12-02
 

@@ -14,7 +14,7 @@ real users' data. Both modes were measured on the same app brief against two pop
 - **Measured, not claimed.** A fixed brief, a judging checklist the planner never sees, and a scores table
   with every run kept, including the one we threw out as unfair.
 
-> Version 0.9.0 · MIT · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md)
+> Version 1.0.0 · MIT · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md)
 
 ## Contents
 
