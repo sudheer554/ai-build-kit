@@ -10,6 +10,9 @@ Each entry says what changed in Claude Code (or in our understanding), what we c
 - **Why.** The README still described the old "Claude Code Project Template", and the plugin could only be
   loaded from a clone. Install steps checked against the Claude Code plugin docs (code.claude.com, 2026-12-02);
   `claude plugin validate .` passes.
+- **Plugin icon.** Added `plugins/ai-build-kit/.claude-plugin/icon.png` (1024 px square PNG, 42 KB) and set
+  `icon` in plugin.json; `scripts/make_icon.py` redraws it. Why: `claude plugin validate --profile directory
+  --strict` flagged `ICON_MISSING`, and the plugin directory keeps only the icon sent with the first submission.
 
 ## 0.9.0 · 2026-12-02
 
