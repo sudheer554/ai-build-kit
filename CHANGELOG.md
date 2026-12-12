@@ -2,6 +2,15 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
+## 1.1.0 · 2026-12-12 (branch `abk-v1.1-launch-checks`, not released)
+
+- **What changed.** `docs/launch-check.md` gets part 7, "Forms that send email, and staying up": per-address
+  email cooldown + domain check + hourly IP cap (with a 20-submission burst as proof), SPF/DKIM/DMARC and bounce
+  alerts, debug mode off, no default admin path, uptime and error alerts, outside-service alerts, and a tried
+  maintenance switch. Part 6 adds the daily worst-case cost of one free account. `abk-launch` walks part 7.
+- **Why.** Compared with Hasan Aboul Hasan's 10 launch checks (video 2026-12-11): 4 were covered, 6 were not.
+  Review recorded in `UPSTREAM.md`; source row in `docs/sources.md`.
+
 ## 1.0.0 · 2026-12-03
 
 - **What changed.** README rewritten for the kit: install, workflow diagram, quick vs production table,

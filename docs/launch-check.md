@@ -60,11 +60,28 @@
 - [ ] AI keys stay on the server. Verify client bundles and responses have no key values
 - [ ] Slow work runs in background jobs. Verify the user can see job status,
       including success and failure
+- [ ] Write down the most one free account can cost you per day (AI calls, emails, SMS), and prove the limit
+      stops it there
 
-## 7. Results
+## 7. Forms that send email, and staying up (added v1.1)
+- [ ] Any form that sends an email (signup, contact, waitlist, reset): the same address gets at most one email
+      per 10 minutes, the email's domain is checked to exist (MX record) first, and one IP has an hourly cap.
+      Proof: submit the same address 20 times in a minute and count the emails actually sent
+- [ ] Email deliverability: SPF, DKIM and DMARC pass for the sending domain, and a bounce or complaint spike
+      sends you an alert (a bot can burn your sender reputation before you notice)
+- [ ] Debug mode is off in production: a forced error shows a plain error page, no stack trace, settings or paths
+- [ ] The admin area is not at a default path (`/admin`, `/wp-admin`) and needs its own login with 2FA
+- [ ] Uptime monitor pings the live site every few minutes and alerts you; error logs are kept and you get an
+      alert on a spike
+- [ ] Outside services (payments, email provider, AI API) alert you when they fail, hit a quota, or return
+      errors, so a silent failure doesn't look like "no customers"
+- [ ] Maintenance mode: one switch shows a friendly "back soon" page while you fix or migrate, and you have
+      tried it once
+
+## 8. Results
 | Date | Who checked | Parts done | Open items |
 |---|---|---|---|
-| <YYYY-MM-DD> | <name> | 1–6 | <list or "none"> |
+| <YYYY-MM-DD> | <name> | 1–7 | <list or "none"> |
 
 | Check | Status | Proof or reason for skip |
 |---|---|---|
