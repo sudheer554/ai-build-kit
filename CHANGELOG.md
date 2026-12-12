@@ -2,7 +2,7 @@
 
 Each entry says what changed in Claude Code (or in our understanding), what we changed, and why.
 
-## 1.1.0 · 2026-12-12 (branch `abk-v1.1-launch-checks`, not released)
+## 1.1.0 · 2026-12-12
 
 - **What changed.** `docs/launch-check.md` gets part 7, "Forms that send email, and staying up": per-address
   email cooldown + domain check + hourly IP cap (with a 20-submission burst as proof), SPF/DKIM/DMARC and bounce
