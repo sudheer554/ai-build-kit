@@ -1,6 +1,6 @@
 # AI Build Kit
 
-Plan, build, review, and launch an app with an AI coding agent, in **Claude Code** or **Codex**.
+> Plan, build, review, and launch an app with an AI coding agent, in **Claude Code** or **Codex**.
 
 The kit is twelve skills that run only when you call them, plus a project template that keeps the agent safe
 and cheap to run. It has two modes. **Quick** is for a demo by tonight. **Production** is for an app that holds
@@ -14,7 +14,7 @@ real users' data. Both modes were measured on the same app brief against two pop
 - **Measured, not claimed.** A fixed brief, a judging checklist the planner never sees, and a scores table
   with every run kept, including the one we threw out as unfair.
 
-> Version 1.0.0 · MIT · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md)
+Version 1.1.0 · MIT · [Changelog](CHANGELOG.md) · [Credits](CREDITS.md)
 
 ## Contents
 
@@ -24,6 +24,7 @@ real users' data. Both modes were measured on the same app brief against two pop
 - [The twelve skills](#the-twelve-skills)
 - [Results](#results)
 - [The project template](#the-project-template)
+- [Folders](#folders)
 - [Keeping it current](#keeping-it-current)
 - [Credits](#credits)
 
@@ -192,20 +193,26 @@ full check, and for the Python pack, [uv](https://docs.astral.sh/uv/).
 
 Don't start Claude with `--dangerously-skip-permissions` here. For fewer prompts, use auto mode (Shift+Tab).
 
-### Layout
+## Folders
 
+<!-- folders:start -->
 ```text
-plugins/ai-build-kit/     the twelve abk-* skills (Claude Code plugin; plain Markdown for Codex)
-.claude-plugin/           marketplace file, so the plugin installs from this repo
-evals/golden-jobs/        the class-booking brief, judging checklist, and scores
-deploy/                   Dockerfile, compose (127.0.0.1 only), deployment draft
-CLAUDE.md · AGENTS.md     always-on rules and a map (under 100 lines together)
-.claude/                  settings · hooks · skills · agents · commands
-docs/                     prd · tasks · stack · architecture · conventions · decisions · launch-check · sources
-packs/python-fastapi/     optional stack pack (uv, FastAPI, pytest, Ruff)
-scripts/                  check.sh · test-hooks.sh · apply-pack.sh
-src/  tests/              your code
+ai-build-kit/
+├── plugins/         the twelve abk-* skills (Claude Code plugin, plain Markdown for Codex)
+├── .claude-plugin/  marketplace file, so the plugin installs from this repo
+├── evals/           the test app: brief, judging checklist and all scores
+├── docs/            prd, tasks, stack, architecture, conventions, decisions, launch-check, sources
+├── deploy/          Dockerfile, compose file (127.0.0.1 only) and the deployment draft
+├── packs/           optional stack pack: Python, FastAPI, pytest, Ruff
+├── scripts/         check.sh, test-hooks.sh, apply-pack.sh, make_icon.py
+├── .claude/         settings, hooks, skills, agents, commands
+├── .github/         the checks that run on every push
+├── src/             your code
+├── tests/           your tests
+├── CLAUDE.md        loads AGENTS.md: the rules every AI tool reads
+└── AGENTS.md        the rules and a map, kept short on purpose
 ```
+<!-- folders:end -->
 
 ## Keeping it current
 
